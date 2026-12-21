@@ -125,17 +125,6 @@ h1 span{background:linear-gradient(90deg,#FF2A00,#ff7a3d,#FF2A00);background-siz
 .marquee div{display:inline-block;animation:rola 26s linear infinite;font-weight:900;letter-spacing:.06em;color:#3a3a3a;font-size:19px;text-transform:uppercase}
 .marquee b{color:#FF2A00}
 @keyframes rola{to{transform:translateX(-50%)}}
-.demo{max-width:620px;margin:52px auto 0;border-radius:20px;overflow:hidden;border:1px solid #2c2c2c;box-shadow:0 34px 80px rgba(0,0,0,.65);position:relative;background:#0a0a0a}
-.demo .tela{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#232323,#101010)}
-.demo .cenaA{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(22px,5vw,38px);color:#555;letter-spacing:.04em}
-.demo .blocos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
-.demo .blocos i{background:linear-gradient(135deg,#FF2A00,#c41e00);border:1px solid rgba(0,0,0,.55);opacity:0;transform:scale(.6);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
-.demo.rodando .blocos i{animation:entra .45s cubic-bezier(.34,1.56,.64,1) both}
-@keyframes entra{to{opacity:1;transform:scale(1)}}
-.demo .legenda{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;color:#999;font-size:14px;background:#111}
-.demo .legenda b{color:#fff}
-.demo button{background:#FF2A00;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:transform .2s}
-.demo button:active{transform:scale(.94)}
 .split img{transition:transform .5s cubic-bezier(.16,1,.3,1);will-change:transform}
 .sticky-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:none;transform:translateY(120%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .sticky-cta.mostra{transform:none}
@@ -150,30 +139,11 @@ details p{animation:sobe .45s both}
 .orb{opacity:.8}
 .orb.a{animation-duration:7s}.orb.b{animation-duration:9s}
 .marquee div{animation-duration:16s;color:#666}
-.demo .blocos i{animation:entraLoop 5.2s cubic-bezier(.34,1.56,.64,1) infinite}
-.demo .blocos i:nth-child(1){animation-delay:.70s}.demo .blocos i:nth-child(2){animation-delay:.14s}
-.demo .blocos i:nth-child(3){animation-delay:1.12s}.demo .blocos i:nth-child(4){animation-delay:.42s}
-.demo .blocos i:nth-child(5){animation-delay:0s}.demo .blocos i:nth-child(6){animation-delay:.98s}
-.demo .blocos i:nth-child(7){animation-delay:.56s}.demo .blocos i:nth-child(8){animation-delay:.28s}
-.demo .blocos i:nth-child(9){animation-delay:.84s}
-@keyframes entraLoop{0%{opacity:0;transform:scale(.5) rotate(-4deg)}12%,82%{opacity:1;transform:scale(1) rotate(0)}94%,100%{opacity:0;transform:scale(.92)}}
-.demo{animation:demoPulso 3.2s ease-in-out infinite}
-@keyframes demoPulso{0%,100%{box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 0 rgba(255,42,0,.0)}50%{box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 44px 4px rgba(255,42,0,.35)}}
 .btn{animation:btnPulso 2.4s ease-in-out infinite}
 @keyframes btnPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 .cursor{width:34px;height:34px}
 .mock .botao.destaque,.mock .botao.destaque2,.menu .abrir{will-change:background,box-shadow}
 
-/* demo Grid Cut de verdade: cena B fatiada em 9 blocos, loop */
-.demo .cenaA{background:linear-gradient(135deg,#2a2a2a,#141414);color:#777}
-.demo .blocos i{background-image:linear-gradient(rgba(255,42,0,.18),rgba(255,42,0,.18)),url(painel-v1.2.4.png);background-size:300% 300%;background-repeat:no-repeat;border:1px solid rgba(0,0,0,.65)}
-.demo .blocos i:nth-child(1){background-position:0% 0%}.demo .blocos i:nth-child(2){background-position:50% 0%}
-.demo .blocos i:nth-child(3){background-position:100% 0%}.demo .blocos i:nth-child(4){background-position:0% 50%}
-.demo .blocos i:nth-child(5){background-position:50% 50%}.demo .blocos i:nth-child(6){background-position:100% 50%}
-.demo .blocos i:nth-child(7){background-position:0% 100%}.demo .blocos i:nth-child(8){background-position:50% 100%}
-.demo .blocos i:nth-child(9){background-position:100% 100%}
-.demo .tela::after{content:"CENA B";position:absolute;right:12px;top:10px;z-index:2;background:#FF2A00;color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px;animation:cenaB 5.2s ease-in-out infinite}
-@keyframes cenaB{0%,18%{opacity:0;transform:translateY(-8px)}32%,82%{opacity:1;transform:none}94%,100%{opacity:0}}
 button,input,select,textarea{font-family:inherit}
 </style>
 </head>
@@ -217,7 +187,7 @@ button,input,select,textarea{font-family:inherit}
     </article>
   </section>
 
-  <div class="demo"><div class="tela"><div class="cenaA">CENA A</div><div class="blocos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="legenda"><span><b>Grid Cut</b> · é assim que ele entra no corte</span><button type="button">▶ Replay</button></div></div><section class="passos" style="margin-top:38px">
+  <div data-demo-grid></div><script src="../demo-grid.js?v=1.0.11"></script><section class="passos" style="margin-top:38px">
     <article class="passo"><div class="num">1</div><h3>Baixe</h3><p>Escolha seu sistema acima. No <b>Windows</b>, abra o instalador que baixou. No <b>Mac</b>, descompacte o arquivo e arraste o <b>OLOPES Grid</b> para a pasta <b>Aplicativos</b>.</p></article>
     <article class="passo"><div class="num">2</div><h3>Instale</h3><p>Abra o programa e instale a extensão do <b>Premiere Pro</b> e/ou do <b>DaVinci Resolve</b> com um clique. Depois feche e abra o editor.</p></article>
     <article class="passo"><div class="num">3</div><h3>Entre com o e-mail da compra</h3><p>Use o <b>mesmo e-mail da compra na Kiwify</b>. O código de acesso chega no seu e-mail — é só colar no programa.</p></article>
@@ -330,21 +300,6 @@ addEventListener('scroll',function(){
   prog.style.width=(p*100)+'%';
   if(sticky)sticky.classList.toggle('mostra',h.scrollTop>520);
 },{passive:true});
-// demo grid
-var demo=document.querySelector('.demo');
-if(demo){
-  var blocos=demo.querySelectorAll('.blocos i');
-  var ordem=[4,1,7,3,5,0,8,2,6];
-  function roda(){
-    demo.classList.remove('rodando');void demo.offsetWidth;
-    ordem.forEach(function(pos,i){blocos[pos].style.animationDelay=(i*0.14)+'s';});
-    demo.classList.add('rodando');
-  }
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){roda();}})},{threshold:.4});
-  io2.observe(demo);
-  demo.querySelector('button').addEventListener('click',roda);
-  setInterval(function(){var r=demo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)roda();},5200);
-}
 // tilt na imagem do painel
 var img=document.querySelector('.split img');
 if(img&&matchMedia('(hover:hover)').matches){
