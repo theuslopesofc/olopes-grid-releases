@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLOPES Grid — Transição em grade para Premiere e DaVinci</title>
+<meta name="description" content="Grid Cut: a cena nova revelada bloco a bloco no corte, direto no Premiere Pro e no DaVinci Resolve. Pagamento único, 7 dias de garantia.">
+<link rel="icon" href="icone-olopes-grid.png">
+<style>
+:root{--laranja:#FF2A00;--card:#111;--card2:#161616;--borda:#262626;--muted:#a8a8a8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 520px at 50% -140px,rgba(255,42,0,.30),transparent 65%),#000;color:#fff;font-family:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{height:52px}
+.produto{color:var(--muted);font-size:14px;text-decoration:none}.produto b{color:var(--laranja)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--laranja);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:14px;padding:17px 36px}
+.btn:hover{filter:brightness(1.12)}
+.btn.mini{padding:12px 22px;font-size:15px}
+.hero{text-align:center;padding:70px 0 30px}
+.eyebrow{display:inline-block;color:var(--laranja);border:1px solid rgba(255,42,0,.55);background:rgba(255,42,0,.08);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(40px,6.4vw,68px);line-height:1.03;letter-spacing:-.025em;margin:24px auto 18px;max-width:860px}
+h1 span{color:var(--laranja)}
+.sub{color:var(--muted);font-size:clamp(16px,2.4vw,20px);line-height:1.6;max-width:680px;margin:0 auto 30px}
+.micro{color:#888;font-size:14px;margin-top:16px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:560px;margin:48px auto 0}
+.grade i{display:block;aspect-ratio:16/7;border-radius:8px;background:#1c1c1c;border:1px solid #2a2a2a;animation:pulso 2.4s infinite}
+.grade i:nth-child(2),.grade i:nth-child(4),.grade i:nth-child(6),.grade i:nth-child(8){background:var(--laranja);border-color:var(--laranja)}
+.grade i:nth-child(2){animation-delay:.15s}.grade i:nth-child(4){animation-delay:.3s}.grade i:nth-child(6){animation-delay:.45s}.grade i:nth-child(8){animation-delay:.6s}
+@keyframes pulso{0%,100%{opacity:.35}50%{opacity:1}}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--borda);border-radius:20px;padding:28px 24px}
+.grande{font-size:44px;font-weight:900;letter-spacing:-.03em;color:var(--laranja)}
+.card h3{font-size:17px;margin:8px 0}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.6}
+section{margin-top:84px}
+h2{font-size:clamp(30px,4.6vw,44px);letter-spacing:-.02em;text-align:center;line-height:1.12}
+h2 span{color:var(--laranja)}
+.lead{color:var(--muted);text-align:center;max-width:640px;margin:16px auto 0;line-height:1.65;font-size:16.5px}
+.beneficios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.icone{width:50px;height:50px;border-radius:14px;background:rgba(255,42,0,.12);border:1px solid rgba(255,42,0,.35);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:40px}
+.split img{width:100%;height:640px;object-fit:cover;object-position:top;border-radius:18px;border:1px solid var(--borda);display:block}
+.passos{display:flex;flex-direction:column;gap:14px}
+.passo{display:flex;gap:16px;background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:20px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--laranja);font-weight:900;display:flex;align-items:center;justify-content:center}
+.passo h3{font-size:16.5px;margin-bottom:5px}.passo p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.paraquem{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.preco{max-width:620px;margin:42px auto 0;background:linear-gradient(180deg,#1a1a1a,#0d0d0d);border:1px solid rgba(255,42,0,.5);border-radius:24px;padding:44px 38px;text-align:center}
+.preco .tag{color:var(--laranja);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.valor{font-size:clamp(46px,7vw,64px);font-weight:900;letter-spacing:-.03em;margin:14px 0 4px}
+.valor small{font-size:20px;color:var(--muted);font-weight:700}
+.parcela{color:var(--muted);font-size:15px}
+.lista{text-align:left;max-width:420px;margin:28px auto;display:flex;flex-direction:column;gap:12px;list-style:none}
+.lista li{color:#ddd;font-size:15.5px;padding-left:30px;position:relative;line-height:1.5}
+.lista li::before{content:"✓";position:absolute;left:0;color:var(--laranja);font-weight:900}
+.garantia{display:flex;gap:18px;align-items:center;max-width:620px;margin:22px auto 0;background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:22px 26px;text-align:left}
+.garantia .sete{flex:none;width:64px;height:64px;border-radius:50%;border:2px solid var(--laranja);color:var(--laranja);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1}
+.garantia .sete b{font-size:26px}.garantia .sete span{font-size:11px;letter-spacing:.08em}
+.garantia p{color:var(--muted);font-size:14.5px;line-height:1.6}.garantia b{color:#fff}
+.faq{max-width:760px;margin:38px auto 0;display:flex;flex-direction:column;gap:12px}
+details{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:20px 24px}
+summary{cursor:pointer;font-weight:800;font-size:16.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--laranja);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);line-height:1.65;margin-top:12px;font-size:15px}
+.cta{margin-top:84px;text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(255,42,0,.22),transparent 70%),linear-gradient(180deg,#181818,#0d0d0d);border:1px solid var(--borda);border-radius:24px;padding:54px 26px}
+footer{margin-top:60px;border-top:1px solid #1c1c1c;padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:#777;font-size:14px}
+footer a{color:#ccc;text-decoration:none;font-weight:700}footer a:hover{color:var(--laranja)}
+@media(max-width:860px){.numeros,.beneficios,.paraquem,.split{grid-template-columns:1fr}header{flex-direction:column}}
+
+/* ===== animações ===== */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+::selection{background:#FF2A00;color:#fff}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
+.orb.a{width:420px;height:420px;background:rgba(255,42,0,.35);top:-160px;left:-120px;animation:flutua 11s ease-in-out infinite alternate}
+.orb.b{width:340px;height:340px;background:rgba(255,42,0,.22);top:45%;right:-160px;animation:flutua 14s ease-in-out infinite alternate-reverse}
+@keyframes flutua{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,80px) scale(1.15)}}
+.wrap{position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.esq{transform:translateX(-44px)}.reveal.dir{transform:translateX(44px)}
+.reveal.zoom{transform:scale(.92)}
+.reveal.visivel{opacity:1;transform:none}
+.hero>*{animation:sobe .9s cubic-bezier(.16,1,.3,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
+.hero>*:nth-child(6){animation-delay:.4s}
+@keyframes sobe{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+h1 span{background:linear-gradient(90deg,#FF2A00,#ff7a3d,#FF2A00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 3.2s linear infinite}
+@keyframes brilho{to{background-position:200% 0}}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,filter .25s;box-shadow:0 10px 34px rgba(255,42,0,.35)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 44px rgba(255,42,0,.5)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:passa 3.4s ease-in-out infinite}
+@keyframes passa{0%,55%{left:-80%}85%,100%{left:130%}}
+.card,.passo,details,.preco,.garantia,.cta{transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s}
+.card:hover,.passo:hover{transform:translateY(-6px);border-color:rgba(255,42,0,.65);box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,42,0,.15)}
+.icone{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .icone{transform:scale(1.14) rotate(-6deg)}
+.num{animation:pulsaNum 2.6s ease-in-out infinite}
+@keyframes pulsaNum{0%,100%{box-shadow:0 0 0 0 rgba(255,42,0,.5)}50%{box-shadow:0 0 0 9px rgba(255,42,0,0)}}
+.eyebrow{animation:pulsaNum 2.8s ease-in-out infinite}
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;padding:16px 0;margin-top:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee div{display:inline-block;animation:rola 26s linear infinite;font-weight:900;letter-spacing:.06em;color:#3a3a3a;font-size:19px;text-transform:uppercase}
+.marquee b{color:#FF2A00}
+@keyframes rola{to{transform:translateX(-50%)}}
+.demo{max-width:620px;margin:52px auto 0;border-radius:20px;overflow:hidden;border:1px solid #2c2c2c;box-shadow:0 34px 80px rgba(0,0,0,.65);position:relative;background:#0a0a0a}
+.demo .tela{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#232323,#101010)}
+.demo .cenaA{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(22px,5vw,38px);color:#555;letter-spacing:.04em}
+.demo .blocos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.demo .blocos i{background:linear-gradient(135deg,#FF2A00,#c41e00);border:1px solid rgba(0,0,0,.55);opacity:0;transform:scale(.6);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
+.demo.rodando .blocos i{animation:entra .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes entra{to{opacity:1;transform:scale(1)}}
+.demo .legenda{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;color:#999;font-size:14px;background:#111}
+.demo .legenda b{color:#fff}
+.demo button{background:#FF2A00;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:transform .2s}
+.demo button:active{transform:scale(.94)}
+.split img{transition:transform .5s cubic-bezier(.16,1,.3,1);will-change:transform}
+.sticky-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:none;transform:translateY(120%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.sticky-cta.mostra{transform:none}
+.sticky-cta a{display:flex;justify-content:center;background:#FF2A00;color:#fff;text-decoration:none;font-weight:900;font-size:17px;border-radius:16px;padding:18px;box-shadow:0 18px 44px rgba(255,42,0,.45)}
+.progresso{position:fixed;top:0;left:0;height:3px;background:#FF2A00;z-index:60;width:0}
+details p{animation:sobe .45s both}
+@media(max-width:820px){.sticky-cta{display:block}body{padding-bottom:86px}.orb{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="logo" src="logo-olopes-grid.png" alt="OLOPES Grid">
+  <a class="produto" href="https://www.instagram.com/olopescrtv/" target="_blank" rel="noopener">produto de <b>@olopescrtv</b></a>
+</header>
+
+<section class="hero" style="margin-top:0">
+  <span class="eyebrow">Grid Cut · Premiere + DaVinci</span>
+  <h1>A transição em grade que o seu corte <span>merecia.</span></h1>
+  <p class="sub">A cena nova revelada bloco a bloco, direto no corte — sem montar máscara por máscara, sem sair do Premiere ou do DaVinci.</p>
+  <a class="btn" href="https://pay.kiwify.com.br/AlaPoUc" target="_blank" rel="noopener">Quero o OLOPES Grid</a>
+  <p class="micro">Pagamento único · 7 dias de garantia · Acesso imediato</p>
+  <div class="demo"><div class="tela"><div class="cenaA">CENA A</div><div class="blocos"><i></i><i></i><i></i><i></i><i>GRID<br>CUT</i><i></i><i></i><i></i><i></i></div></div><div class="legenda"><span><b>Grid Cut</b> · cena nova bloco a bloco</span><button type="button">▶ Replay</button></div></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>Grid Cut <b>✦</b> Premiere Pro <b>✦</b> DaVinci Resolve <b>✦</b> 10 layouts <b>✦</b> Pagamento único <b>✦</b> Windows + Mac <b>✦</b> Grid Cut <b>✦</b> Premiere Pro <b>✦</b> DaVinci Resolve <b>✦</b> 10 layouts <b>✦</b> Pagamento único <b>✦</b> Windows + Mac <b>✦</b> </div></div><div class="numeros">
+  <article class="card"><div class="grande">R$ 0</div><h3>de mensalidade</h3><p>Pagamento único. As atualizações chegam pelo próprio programa.</p></article>
+  <article class="card"><div class="grande">10</div><h3>layouts de grade</h3><p>De 2×2 a 4×2, faixas e misto — com 10 ordens de entrada dos blocos.</p></article>
+  <article class="card"><div class="grande">2</div><h3>editores numa compra</h3><p>Premiere Pro e DaVinci Resolve, no Windows e no Mac.</p></article>
+</div>
+
+<section>
+  <h2>Por que editores <span>usam</span></h2>
+  <p class="lead">O efeito que levava meia hora montando na mão, aplicado em segundos — e sempre em camadas novas, sem tocar no seu material.</p>
+  <div class="beneficios">
+    <article class="card"><div class="icone">▦</div><h3>Grid Cut no corte</h3><p>Posicione no corte e aplique: a cena nova entra bloco a bloco sobre a anterior, na ordem que você escolher.</p></article>
+    <article class="card"><div class="icone">⚡</div><h3>Um clique, todos os cortes</h3><p>Aplique em um corte ou em todos os cortes da timeline de uma vez, com duração e ritmo ajustáveis.</p></article>
+    <article class="card"><div class="icone">🎞</div><h3>Grade de vídeos</h3><p>Monte o mosaico com vários vídeos ao mesmo tempo, com ordem de entrada e tempos próprios.</p></article>
+    <article class="card"><div class="icone">✦</div><h3>Linhas, flash e som</h3><p>Cor e espessura da linha da grade, flash na entrada e som a cada bloco — tudo configurável.</p></article>
+    <article class="card"><div class="icone">🧩</div><h3>Timeline limpa</h3><p>Tudo aninhado em 1 trilha nova. Seus vídeos originais nunca são alterados.</p></article>
+    <article class="card"><div class="icone">↻</div><h3>Sempre atualizado</h3><p>O programa avisa e atualiza sozinho. Tutorial guiado dentro do app, do instalar ao aplicar.</p></article>
+  </div>
+</section>
+
+<section>
+  <h2>Como <span>funciona</span></h2>
+  <div class="split">
+    <img src="painel-v1.2.4.png" alt="Painel do OLOPES Grid dentro do Premiere Pro">
+    <div class="passos">
+      <article class="passo"><div class="num">1</div><div><h3>Baixe e instale</h3><p>Windows ou Mac. O programa instala a extensão do Premiere e/ou do DaVinci com um clique.</p></div></article>
+      <article class="passo"><div class="num">2</div><div><h3>Entre com o e-mail da compra</h3><p>O código de acesso chega no seu e-mail. Com o programa aberto e logado, o plugin libera.</p></div></article>
+      <article class="passo"><div class="num">3</div><div><h3>Aplique no corte</h3><p>Escolha layout, ordem e ritmo no preview ao vivo — e aperte <b style="color:#fff">Aplicar no corte</b>.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Para <span>quem é</span></h2>
+  <div class="paraquem">
+    <article class="card"><h3>🎬 Editores de vídeo</h3><p>Quem quer transição com identidade própria, sem depender de pack genérico.</p></article>
+    <article class="card"><h3>⛪ Mídia de igreja</h3><p>Cultos, conferências e reels com passagem de cena profissional e rápida de aplicar.</p></article>
+    <article class="card"><h3>📱 Criadores de conteúdo</h3><p>Vertical ou horizontal: a grade se adapta à resolução da sua sequência.</p></article>
+  </div>
+</section>
+
+<section>
+  <h2>Acesso <span>vitalício</span></h2>
+  <div class="preco">
+    <span class="tag">Pagamento único</span>
+    <div class="valor"><small>R$</small> 277,77</div>
+    <p class="parcela">à vista no Pix, boleto ou cartão · ou em até 12x no cartão</p>
+    <ul class="lista">
+      <li>OLOPES Grid para Adobe Premiere Pro</li>
+      <li>OLOPES Grid Cut para DaVinci Resolve</li>
+      <li>Programa para Windows e Mac</li>
+      <li>Até 3 computadores na mesma conta</li>
+      <li>Tutorial guiado e aulas na área de membros</li>
+      <li>Atualizações pelo programa e suporte</li>
+    </ul>
+    <a class="btn" href="https://pay.kiwify.com.br/AlaPoUc" target="_blank" rel="noopener">Quero o OLOPES Grid</a>
+    <p class="micro">Checkout seguro pela Kiwify · Acesso imediato no e-mail da compra</p>
+  </div>
+  <div class="garantia">
+    <div class="sete"><b>7</b><span>DIAS</span></div>
+    <p><b>Garantia incondicional.</b> Instalou, testou no seu projeto e não gostou? Dentro de 7 dias, devolvemos 100% do valor.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Perguntas <span>frequentes</span></h2>
+  <div class="faq">
+    <details><summary>É pagamento único mesmo?</summary><p>Sim. Você paga uma vez e usa para sempre, sem mensalidade. As atualizações chegam pelo próprio programa.</p></details>
+    <details><summary>Funciona no Premiere e no DaVinci?</summary><p>Sim, os dois estão incluídos na mesma compra: painel no Premiere Pro e transição Grid Cut no DaVinci Resolve.</p></details>
+    <details><summary>Funciona no Windows e no Mac?</summary><p>Sim. Tem instalador para Windows e versão para Mac Apple Silicon e Intel.</p></details>
+    <details><summary>Em quantos computadores posso usar?</summary><p>Até 3 computadores na mesma conta. Tela extra pode ser contratada à parte.</p></details>
+    <details><summary>Precisa de After Effects?</summary><p>Não. Tudo roda dentro do Premiere e do DaVinci, direto na sua timeline.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Na hora. A Kiwify envia para o e-mail da compra o acesso à área de membros, com o download do programa e as aulas. No programa, você entra com esse mesmo e-mail.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional: se não for para você, devolvemos 100% do valor.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Teste por 7 dias no seu próprio projeto.</h2>
+  <p class="lead" style="margin-bottom:28px">Instalou e não gostou? Devolvemos 100%. R$ 277,77 em pagamento único.</p>
+  <a class="btn" href="https://pay.kiwify.com.br/AlaPoUc" target="_blank" rel="noopener">Quero o OLOPES Grid</a>
+</section>
+
+<footer>
+  <span>OLOPES Grid</span>
+  <span>Suporte: <a href="https://www.instagram.com/olopescrtv/" target="_blank" rel="noopener">@olopescrtv</a></span>
+  <span>produto de <a href="https://www.instagram.com/olopescrtv/" target="_blank" rel="noopener">@olopescrtv</a></span>
+<span><a href="download/">Baixar o programa</a></span></footer>
+</div>
+<div class="sticky-cta"><a href="https://pay.kiwify.com.br/AlaPoUc">Quero o OLOPES Grid · R$ 277,77</a></div><script>
+(function(){
+var orbs='<div class="orb a"></div><div class="orb b"></div><div class="progresso"></div>';
+document.body.insertAdjacentHTML('afterbegin',orbs);
+// reveal em tudo
+var alvos=document.querySelectorAll('section,.card,.passo,details,.preco,.garantia,.cta,.demo,.marquee,.aviso');
+alvos.forEach(function(el,i){
+  if(el.closest('.hero'))return;
+  el.classList.add('reveal');
+  var pai=el.parentElement;
+  if(pai&&(pai.classList.contains('numeros')||pai.classList.contains('beneficios')||pai.classList.contains('paraquem')||pai.classList.contains('cards')||pai.classList.contains('passos')||pai.classList.contains('ativar'))){
+    var idx=[].indexOf.call(pai.children,el);
+    el.style.transitionDelay=(idx%3*0.12)+'s';
+  }
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// barra de progresso + sticky cta
+var prog=document.querySelector('.progresso'),sticky=document.querySelector('.sticky-cta');
+addEventListener('scroll',function(){
+  var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(p*100)+'%';
+  if(sticky)sticky.classList.toggle('mostra',h.scrollTop>520);
+},{passive:true});
+// demo grid
+var demo=document.querySelector('.demo');
+if(demo){
+  var blocos=demo.querySelectorAll('.blocos i');
+  var ordem=[4,1,7,3,5,0,8,2,6];
+  function roda(){
+    demo.classList.remove('rodando');void demo.offsetWidth;
+    ordem.forEach(function(pos,i){blocos[pos].style.animationDelay=(i*0.14)+'s';});
+    demo.classList.add('rodando');
+  }
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){roda();}})},{threshold:.4});
+  io2.observe(demo);
+  demo.querySelector('button').addEventListener('click',roda);
+  setInterval(function(){var r=demo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)roda();},5200);
+}
+// tilt na imagem do painel
+var img=document.querySelector('.split img');
+if(img&&matchMedia('(hover:hover)').matches){
+  img.parentElement.addEventListener('mousemove',function(e){
+    var r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    img.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) scale(1.02)';
+  });
+  img.parentElement.addEventListener('mouseleave',function(){img.style.transform='';});
+}
+})();
+</script>
+</body>
+</html>

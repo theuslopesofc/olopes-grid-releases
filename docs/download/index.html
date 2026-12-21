@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baixar o OLOPES Grid</title>
+<meta name="description" content="Baixe o OLOPES Grid para Windows ou Mac, instale e entre com o e-mail da compra. Grid Cut para Premiere Pro e DaVinci Resolve.">
+<link rel="icon" href="icone-olopes-grid.png">
+<style>
+  :root{--laranja:#FF2A00;--preto:#000;--card:#111;--card2:#161616;--borda:#262626;--texto:#fff;--muted:#a8a8a8;--verde:#2ee66b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(900px 480px at 50% -120px,rgba(255,42,0,.28),transparent 65%),#000;color:var(--texto);font-family:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:36px 22px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{height:52px;width:auto;display:block}
+  .produto{color:var(--muted);font-size:14px;text-decoration:none}
+  .produto b{color:var(--laranja);font-weight:700}
+  .hero{text-align:center;padding:64px 0 34px}
+  .eyebrow{display:inline-block;color:var(--laranja);border:1px solid rgba(255,42,0,.55);background:rgba(255,42,0,.08);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 16px}
+  h1 span{color:var(--laranja)}
+  .sub{color:var(--muted);font-size:clamp(16px,2.4vw,19px);line-height:1.55;max-width:640px;margin:0 auto}
+  .versao{margin-top:18px;color:#777;font-size:13px}
+  .versao b{color:#ccc}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--borda);border-radius:20px;padding:28px 24px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(255,42,0,.7);transform:translateY(-2px)}
+  .icone{width:52px;height:52px;border-radius:14px;background:rgba(255,42,0,.12);border:1px solid rgba(255,42,0,.35);display:flex;align-items:center;justify-content:center}
+  .icone svg{width:27px;height:27px;fill:#fff}
+  .card h2{font-size:21px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:14.5px;line-height:1.5;flex:1}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--laranja);color:#fff;text-decoration:none;font-weight:800;font-size:16px;border-radius:13px;padding:15px 18px;margin-top:8px}
+  .btn:hover{filter:brightness(1.12)}
+  .btn svg{width:19px;height:19px;fill:#fff}
+  .tam{color:#777;font-size:12.5px;text-align:center}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .passo{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:24px}
+  .num{width:34px;height:34px;border-radius:50%;background:var(--laranja);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:14px}
+  .passo h3{font-size:17px;margin-bottom:8px}
+  .passo p{color:var(--muted);font-size:14.5px;line-height:1.6}
+  .passo b{color:#fff}
+  .secao{margin-top:52px}
+  .secao>h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;text-align:center}
+  .secao>.sub{margin-top:12px;text-align:center}
+  .ativar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .ativar .card p{flex:none}
+  .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+  .chip{background:#1d1d1d;border:1px solid #303030;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700}
+  .seta{color:var(--laranja);font-weight:900}
+  .aviso{margin-top:22px;border:1px solid rgba(255,42,0,.45);background:rgba(255,42,0,.07);border-radius:16px;padding:18px 22px;color:#ddd;font-size:14.5px;line-height:1.65}
+  .aviso b{color:#fff}
+  .cta{margin-top:52px;text-align:center;background:linear-gradient(180deg,#181818,#0d0d0d);border:1px solid var(--borda);border-radius:22px;padding:42px 26px}
+  .cta h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.02em}
+  .cta p{color:var(--muted);margin:14px auto 24px;max-width:520px;line-height:1.6;font-size:15.5px}
+  .cta .btn{display:inline-flex;padding:16px 34px}
+  footer{margin-top:56px;border-top:1px solid #1c1c1c;padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:#777;font-size:14px}
+  footer a{color:#ccc;text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--laranja)}
+  @media(max-width:820px){.cards,.passos,.ativar{grid-template-columns:1fr}.hero{padding-top:42px}header{flex-direction:column}}
+
+/* ===== animações ===== */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+::selection{background:#FF2A00;color:#fff}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
+.orb.a{width:420px;height:420px;background:rgba(255,42,0,.35);top:-160px;left:-120px;animation:flutua 11s ease-in-out infinite alternate}
+.orb.b{width:340px;height:340px;background:rgba(255,42,0,.22);top:45%;right:-160px;animation:flutua 14s ease-in-out infinite alternate-reverse}
+@keyframes flutua{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,80px) scale(1.15)}}
+.wrap{position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.esq{transform:translateX(-44px)}.reveal.dir{transform:translateX(44px)}
+.reveal.zoom{transform:scale(.92)}
+.reveal.visivel{opacity:1;transform:none}
+.hero>*{animation:sobe .9s cubic-bezier(.16,1,.3,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
+.hero>*:nth-child(6){animation-delay:.4s}
+@keyframes sobe{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+h1 span{background:linear-gradient(90deg,#FF2A00,#ff7a3d,#FF2A00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 3.2s linear infinite}
+@keyframes brilho{to{background-position:200% 0}}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,filter .25s;box-shadow:0 10px 34px rgba(255,42,0,.35)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 44px rgba(255,42,0,.5)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:passa 3.4s ease-in-out infinite}
+@keyframes passa{0%,55%{left:-80%}85%,100%{left:130%}}
+.card,.passo,details,.preco,.garantia,.cta{transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s}
+.card:hover,.passo:hover{transform:translateY(-6px);border-color:rgba(255,42,0,.65);box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,42,0,.15)}
+.icone{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .icone{transform:scale(1.14) rotate(-6deg)}
+.num{animation:pulsaNum 2.6s ease-in-out infinite}
+@keyframes pulsaNum{0%,100%{box-shadow:0 0 0 0 rgba(255,42,0,.5)}50%{box-shadow:0 0 0 9px rgba(255,42,0,0)}}
+.eyebrow{animation:pulsaNum 2.8s ease-in-out infinite}
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;padding:16px 0;margin-top:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee div{display:inline-block;animation:rola 26s linear infinite;font-weight:900;letter-spacing:.06em;color:#3a3a3a;font-size:19px;text-transform:uppercase}
+.marquee b{color:#FF2A00}
+@keyframes rola{to{transform:translateX(-50%)}}
+.demo{max-width:620px;margin:52px auto 0;border-radius:20px;overflow:hidden;border:1px solid #2c2c2c;box-shadow:0 34px 80px rgba(0,0,0,.65);position:relative;background:#0a0a0a}
+.demo .tela{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#232323,#101010)}
+.demo .cenaA{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(22px,5vw,38px);color:#555;letter-spacing:.04em}
+.demo .blocos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.demo .blocos i{background:linear-gradient(135deg,#FF2A00,#c41e00);border:1px solid rgba(0,0,0,.55);opacity:0;transform:scale(.6);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
+.demo.rodando .blocos i{animation:entra .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes entra{to{opacity:1;transform:scale(1)}}
+.demo .legenda{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;color:#999;font-size:14px;background:#111}
+.demo .legenda b{color:#fff}
+.demo button{background:#FF2A00;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:transform .2s}
+.demo button:active{transform:scale(.94)}
+.split img{transition:transform .5s cubic-bezier(.16,1,.3,1);will-change:transform}
+.sticky-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:none;transform:translateY(120%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.sticky-cta.mostra{transform:none}
+.sticky-cta a{display:flex;justify-content:center;background:#FF2A00;color:#fff;text-decoration:none;font-weight:900;font-size:17px;border-radius:16px;padding:18px;box-shadow:0 18px 44px rgba(255,42,0,.45)}
+.progresso{position:fixed;top:0;left:0;height:3px;background:#FF2A00;z-index:60;width:0}
+details p{animation:sobe .45s both}
+@media(max-width:820px){.sticky-cta{display:block}body{padding-bottom:86px}.orb{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo-olopes-grid.png" alt="OLOPES Grid">
+    <a class="produto" href="https://www.instagram.com/olopescrtv/" target="_blank" rel="noopener">produto de <b>@olopescrtv</b></a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Download</span>
+    <h1>Qual é o seu<br>sistema <span>operacional?</span></h1>
+    <p class="sub">Escolha e o download começa na hora. Depois é só instalar e entrar com o e-mail da compra.</p>
+    <p class="versao">Versão atual: <b>v1.0.10</b> · Grid Cut para <b>Premiere Pro</b> e <b>DaVinci Resolve</b></p>
+  </section>
+
+  <section class="cards" id="baixar">
+    <article class="card">
+      <div class="icone"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 13h7.5v7.1L3 19zM12 13h9v8.5l-9-1.2z"/></svg></div>
+      <h2>Windows</h2>
+      <p>Instalador completo para Windows 10 e 11. Baixe, abra e siga a instalação.</p>
+      <a class="btn" href="https://github.com/theuslopesofc/olopes-grid-releases/releases/download/programa-v1.0.10/OLOPES-Grid-Setup-1.0.10.exe"><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.2-4.2 1.8 1.8L12 17.8l-6-6 1.8-1.8L12 14.2V3zM4 20h16v2H4z" transform="translate(0,-1)"/></svg>Baixar para Windows</a>
+      <span class="tam">OLOPES-Grid-Setup-1.0.10.exe · 80 MB</span>
+    </article>
+
+    <article class="card">
+      <div class="icone"><svg viewBox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z"/></svg></div>
+      <h2>Mac · Apple Silicon</h2>
+      <p>Para Macs com chip M1, M2, M3 ou M4. Descompacte e arraste para Aplicativos.</p>
+      <a class="btn" href="https://github.com/theuslopesofc/olopes-grid-releases/releases/download/programa-v1.0.10/OLOPES-Grid-1.0.9-Mac-arm64.zip"><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.2-4.2 1.8 1.8L12 17.8l-6-6 1.8-1.8L12 14.2V3zM4 20h16v2H4z" transform="translate(0,-1)"/></svg>Baixar para Mac</a>
+      <span class="tam">OLOPES-Grid-1.0.9-Mac-arm64.zip · 92 MB</span>
+    </article>
+
+    <article class="card">
+      <div class="icone"><svg viewBox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z"/></svg></div>
+      <h2>Mac · Intel</h2>
+      <p>Para Macs com processador Intel. Descompacte e arraste para Aplicativos.</p>
+      <a class="btn" href="https://github.com/theuslopesofc/olopes-grid-releases/releases/download/programa-v1.0.10/OLOPES-Grid-1.0.9-Mac-x64.zip"><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.2-4.2 1.8 1.8L12 17.8l-6-6 1.8-1.8L12 14.2V3zM4 20h16v2H4z" transform="translate(0,-1)"/></svg>Baixar para Mac</a>
+      <span class="tam">OLOPES-Grid-1.0.9-Mac-x64.zip · 97 MB</span>
+    </article>
+  </section>
+
+  <div class="demo"><div class="tela"><div class="cenaA">CENA A</div><div class="blocos"><i></i><i></i><i></i><i></i><i>GRID<br>CUT</i><i></i><i></i><i></i><i></i></div></div><div class="legenda"><span><b>Grid Cut</b> · é assim que ele entra no corte</span><button type="button">▶ Replay</button></div></div><section class="passos" style="margin-top:38px">
+    <article class="passo"><div class="num">1</div><h3>Baixe</h3><p>Escolha seu sistema acima. No <b>Windows</b>, abra o instalador que baixou. No <b>Mac</b>, descompacte o arquivo e arraste o <b>OLOPES Grid</b> para a pasta <b>Aplicativos</b>.</p></article>
+    <article class="passo"><div class="num">2</div><h3>Instale</h3><p>Abra o programa e instale a extensão do <b>Premiere Pro</b> e/ou do <b>DaVinci Resolve</b> com um clique. Depois feche e abra o editor.</p></article>
+    <article class="passo"><div class="num">3</div><h3>Entre com o e-mail da compra</h3><p>Use o <b>mesmo e-mail da compra na Kiwify</b>. O código de acesso chega no seu e-mail — é só colar no programa.</p></article>
+  </section>
+
+  <section class="secao">
+    <h2>Ative dentro do seu editor</h2>
+    <p class="sub">Com o programa aberto e logado, o plugin libera na hora.</p>
+    <div class="ativar">
+      <article class="card">
+        <h2>Adobe Premiere Pro</h2>
+        <p>Abra o painel pelo menu do Premiere:</p>
+        <div class="chips"><span class="chip">Janela</span><span class="seta">›</span><span class="chip">Extensões</span><span class="seta">›</span><span class="chip">OLOPES Grid</span></div>
+        <p>Posicione no corte, escolha o layout e aperte <b style="color:#fff">Aplicar no corte</b>.</p>
+      </article>
+      <article class="card">
+        <h2>DaVinci Resolve</h2>
+        <p>Encontre a transição na biblioteca de efeitos:</p>
+        <div class="chips"><span class="chip">Edit</span><span class="seta">›</span><span class="chip">Effects</span><span class="seta">›</span><span class="chip">Video Transitions</span><span class="seta">›</span><span class="chip">OLOPES Grid Cut</span></div>
+        <p>Arraste a transição <b style="color:#fff">sobre o corte</b> na timeline.</p>
+      </article>
+    </div>
+    <div class="aviso"><b>Se o sistema avisar na primeira abertura:</b> no Windows, clique em <b>Mais informações › Executar assim mesmo</b>. No Mac, clique com o <b>botão direito no app › Abrir</b>. Isso acontece porque o instalador ainda não tem assinatura digital — o arquivo é o oficial desta página.</div>
+  </section>
+
+  <section class="cta">
+    <h2>Ainda não tem o OLOPES Grid?</h2>
+    <p>Garanta o seu na Kiwify e receba o acesso no e-mail da compra. Pagamento único, com 7 dias de garantia.</p>
+    <a class="btn" href="https://pay.kiwify.com.br/AlaPoUc" target="_blank" rel="noopener">Quero o OLOPES Grid</a>
+  </section>
+
+  <footer>
+    <span>OLOPES Grid · v1.0.10</span>
+    <span>Suporte: <a href="https://www.instagram.com/olopescrtv/" target="_blank" rel="noopener">@olopescrtv</a></span>
+    <span>produto de <a href="https://www.instagram.com/olopescrtv/" target="_blank" rel="noopener">@olopescrtv</a></span>
+  <span><a href="../">Conhecer o OLOPES Grid</a></span></footer>
+</div>
+<div class="sticky-cta"><a href="#baixar">Baixar o OLOPES Grid</a></div><script>
+(function(){
+var orbs='<div class="orb a"></div><div class="orb b"></div><div class="progresso"></div>';
+document.body.insertAdjacentHTML('afterbegin',orbs);
+// reveal em tudo
+var alvos=document.querySelectorAll('section,.card,.passo,details,.preco,.garantia,.cta,.demo,.marquee,.aviso');
+alvos.forEach(function(el,i){
+  if(el.closest('.hero'))return;
+  el.classList.add('reveal');
+  var pai=el.parentElement;
+  if(pai&&(pai.classList.contains('numeros')||pai.classList.contains('beneficios')||pai.classList.contains('paraquem')||pai.classList.contains('cards')||pai.classList.contains('passos')||pai.classList.contains('ativar'))){
+    var idx=[].indexOf.call(pai.children,el);
+    el.style.transitionDelay=(idx%3*0.12)+'s';
+  }
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// barra de progresso + sticky cta
+var prog=document.querySelector('.progresso'),sticky=document.querySelector('.sticky-cta');
+addEventListener('scroll',function(){
+  var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(p*100)+'%';
+  if(sticky)sticky.classList.toggle('mostra',h.scrollTop>520);
+},{passive:true});
+// demo grid
+var demo=document.querySelector('.demo');
+if(demo){
+  var blocos=demo.querySelectorAll('.blocos i');
+  var ordem=[4,1,7,3,5,0,8,2,6];
+  function roda(){
+    demo.classList.remove('rodando');void demo.offsetWidth;
+    ordem.forEach(function(pos,i){blocos[pos].style.animationDelay=(i*0.14)+'s';});
+    demo.classList.add('rodando');
+  }
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){roda();}})},{threshold:.4});
+  io2.observe(demo);
+  demo.querySelector('button').addEventListener('click',roda);
+  setInterval(function(){var r=demo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)roda();},5200);
+}
+// tilt na imagem do painel
+var img=document.querySelector('.split img');
+if(img&&matchMedia('(hover:hover)').matches){
+  img.parentElement.addEventListener('mousemove',function(e){
+    var r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    img.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) scale(1.02)';
+  });
+  img.parentElement.addEventListener('mouseleave',function(){img.style.transform='';});
+}
+})();
+</script>
+</body>
+</html>
