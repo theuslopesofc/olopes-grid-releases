@@ -106,17 +106,6 @@ h1 span{background:linear-gradient(90deg,#FF2A00,#ff7a3d,#FF2A00);background-siz
 .marquee div{display:inline-block;animation:rola 26s linear infinite;font-weight:900;letter-spacing:.06em;color:#3a3a3a;font-size:19px;text-transform:uppercase}
 .marquee b{color:#FF2A00}
 @keyframes rola{to{transform:translateX(-50%)}}
-.demo{max-width:620px;margin:52px auto 0;border-radius:20px;overflow:hidden;border:1px solid #2c2c2c;box-shadow:0 34px 80px rgba(0,0,0,.65);position:relative;background:#0a0a0a}
-.demo .tela{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#232323,#101010)}
-.demo .cenaA{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(22px,5vw,38px);color:#555;letter-spacing:.04em}
-.demo .blocos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
-.demo .blocos i{background:linear-gradient(135deg,#FF2A00,#c41e00);border:1px solid rgba(0,0,0,.55);opacity:0;transform:scale(.6);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
-.demo.rodando .blocos i{animation:entra .45s cubic-bezier(.34,1.56,.64,1) both}
-@keyframes entra{to{opacity:1;transform:scale(1)}}
-.demo .legenda{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;color:#999;font-size:14px;background:#111}
-.demo .legenda b{color:#fff}
-.demo button{background:#FF2A00;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:transform .2s}
-.demo button:active{transform:scale(.94)}
 .split img{transition:transform .5s cubic-bezier(.16,1,.3,1);will-change:transform}
 .sticky-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:none;transform:translateY(120%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .sticky-cta.mostra{transform:none}
@@ -131,52 +120,12 @@ details p{animation:sobe .45s both}
 .orb{opacity:.8}
 .orb.a{animation-duration:7s}.orb.b{animation-duration:9s}
 .marquee div{animation-duration:16s;color:#666}
-.demo .blocos i{animation:entraLoop 5.2s cubic-bezier(.34,1.56,.64,1) infinite}
-.demo .blocos i:nth-child(1){animation-delay:.70s}.demo .blocos i:nth-child(2){animation-delay:.14s}
-.demo .blocos i:nth-child(3){animation-delay:1.12s}.demo .blocos i:nth-child(4){animation-delay:.42s}
-.demo .blocos i:nth-child(5){animation-delay:0s}.demo .blocos i:nth-child(6){animation-delay:.98s}
-.demo .blocos i:nth-child(7){animation-delay:.56s}.demo .blocos i:nth-child(8){animation-delay:.28s}
-.demo .blocos i:nth-child(9){animation-delay:.84s}
-@keyframes entraLoop{0%{opacity:0;transform:scale(.5) rotate(-4deg)}12%,82%{opacity:1;transform:scale(1) rotate(0)}94%,100%{opacity:0;transform:scale(.92)}}
-.demo{animation:demoPulso 3.2s ease-in-out infinite}
-@keyframes demoPulso{0%,100%{box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 0 rgba(255,42,0,.0)}50%{box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 44px 4px rgba(255,42,0,.35)}}
 .btn{animation:btnPulso 2.4s ease-in-out infinite}
 @keyframes btnPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 .cursor{width:34px;height:34px}
 .mock .botao.destaque,.mock .botao.destaque2,.menu .abrir{will-change:background,box-shadow}
 
-/* demo Grid Cut de verdade: cena B fatiada em 9 blocos, loop */
-.demo .cenaA{background:linear-gradient(135deg,#2a2a2a,#141414);color:#777}
-.demo .blocos i{background-image:linear-gradient(rgba(255,42,0,.18),rgba(255,42,0,.18)),url(painel-v1.2.4.png);background-size:300% 300%;background-repeat:no-repeat;border:1px solid rgba(0,0,0,.65)}
-.demo .blocos i:nth-child(1){background-position:0% 0%}.demo .blocos i:nth-child(2){background-position:50% 0%}
-.demo .blocos i:nth-child(3){background-position:100% 0%}.demo .blocos i:nth-child(4){background-position:0% 50%}
-.demo .blocos i:nth-child(5){background-position:50% 50%}.demo .blocos i:nth-child(6){background-position:100% 50%}
-.demo .blocos i:nth-child(7){background-position:0% 100%}.demo .blocos i:nth-child(8){background-position:50% 100%}
-.demo .blocos i:nth-child(9){background-position:100% 100%}
-.demo .tela::after{content:"CENA B";position:absolute;right:12px;top:10px;z-index:2;background:#FF2A00;color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px;animation:cenaB 5.2s ease-in-out infinite}
-@keyframes cenaB{0%,18%{opacity:0;transform:translateY(-8px)}32%,82%{opacity:1;transform:none}94%,100%{opacity:0}}
-/* demo v3: paisagem cena B + seletor de modelos/layouts e ordem */
-.demo .blocos{display:block}
-.demo .blocos i{position:absolute;background-image:url(paisagem-cena-b.jpg);background-repeat:no-repeat;border:1px solid rgba(0,0,0,.65);box-sizing:border-box}
-.demo .modelos{padding:14px 16px 6px;background:#111;text-align:left}
-.demo .modelos .rotulo{font-size:11px;font-weight:900;letter-spacing:.14em;color:#888;text-transform:uppercase;margin:0 0 8px}
-.demo .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.demo .pill{background:#1b1b1b;color:#ddd;border:1px solid #333;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
-.demo .pill small{color:#888;font-weight:700}
-.demo .pill:hover{border-color:#FF2A00;transform:translateY(-1px)}
-.demo .pill.ativo{background:#FF2A00;border-color:#FF2A00;color:#fff;box-shadow:0 8px 22px rgba(255,42,0,.4)}
-.demo .pill.ativo small{color:#ffd9d0}
-.demo .mini{display:inline-grid;gap:1.5px;width:20px;height:14px}
-.demo .mini i{background:currentColor;border-radius:1px;opacity:.85}
 
-/* demo v4: vídeo relógio cena A -> vídeo paisagem dourada cena B em blocos */
-.demo .cenaA{padding:0;background:#000}
-.demo .cenaA video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.demo .seloA{position:absolute;left:12px;top:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
-.demo .blocos i{background-image:url(cena-b-poster.jpg);transform:none}
-.demo .blocos i canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.demo .videoB{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-@keyframes entraLoop{0%{opacity:0}8%,84%{opacity:1}96%,100%{opacity:0}}
 button,input,select,textarea{font-family:inherit}
 </style>
 </head>
@@ -193,7 +142,7 @@ button,input,select,textarea{font-family:inherit}
   <p class="sub">A cena nova revelada bloco a bloco, direto no corte — sem montar máscara por máscara, sem sair do Premiere ou do DaVinci.</p>
   <a class="btn" href="https://pay.kiwify.com.br/AlaPoUc" target="_blank" rel="noopener">Quero o OLOPES Grid</a>
   <p class="micro">Pagamento único · 7 dias de garantia · Acesso imediato</p>
-  <div class="demo" id="demoGrid"><div class="tela"><div class="cenaA"><video id="videoA" src="cena-a-relogio.mp4" poster="cena-a-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div><span class="seloA">CENA A</span><video class="videoB" id="videoB" src="cena-b-paisagem.mp4" poster="cena-b-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="blocos" aria-hidden="true"></div></div><div class="modelos"><p class="rotulo">Troque o modelo da grade</p><div class="pills" id="pillsLayout" role="group" aria-label="Modelo da grade"></div><p class="rotulo">Ordem dos blocos</p><div class="pills" id="pillsOrdem" role="group" aria-label="Ordem dos blocos"></div></div><div class="legenda"><span><b>Grid Cut</b> · <span id="demoInfo">3×3 · 9 blocos · Aleatória</span></span><button type="button" id="demoReplay">▶ Replay</button></div></div>
+  <div data-demo-grid></div><script src="demo-grid.js?v=1.0.11"></script>
 </section>
 
 <div class="marquee" aria-hidden="true"><div>Grid Cut <b>✦</b> Premiere Pro <b>✦</b> DaVinci Resolve <b>✦</b> 10 layouts <b>✦</b> Pagamento único <b>✦</b> Windows + Mac <b>✦</b> Grid Cut <b>✦</b> Premiere Pro <b>✦</b> DaVinci Resolve <b>✦</b> 10 layouts <b>✦</b> Pagamento único <b>✦</b> Windows + Mac <b>✦</b> </div></div><div class="numeros">
@@ -311,81 +260,6 @@ addEventListener('scroll',function(){
   prog.style.width=(p*100)+'%';
   if(sticky)sticky.classList.toggle('mostra',h.scrollTop>520);
 },{passive:true});
-// demo grid v3: paisagem cena B + seletor de modelos e ordem
-var demo=document.querySelector('.demo');
-if(demo){
-  function grade(cols,rows){var a=[];for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)a.push({x:c/cols,y:r/rows,w:1/cols,h:1/rows});return a;}
-  var LAYOUTS=[
-    {nome:'2×2',cols:2,rows:2,cels:grade(2,2)},
-    {nome:'3×3',cols:3,rows:3,cels:grade(3,3)},
-    {nome:'3×1',cols:3,rows:1,cels:grade(3,1)},
-    {nome:'1×4',cols:1,rows:4,cels:grade(1,4)},
-    {nome:'4×2',cols:4,rows:2,cels:grade(4,2)},
-    {nome:'4×4',cols:4,rows:4,cels:grade(4,4)},
-    {nome:'Misto',cols:3,rows:3,cels:[{x:0,y:0,w:.5,h:2/3},{x:.5,y:0,w:.5,h:1/3},{x:.5,y:1/3,w:.25,h:1/3},{x:.75,y:1/3,w:.25,h:1/3},{x:0,y:2/3,w:1/3,h:1/3},{x:1/3,y:2/3,w:1/3,h:1/3},{x:2/3,y:2/3,w:1/3,h:1/3}]}
-  ];
-  var ORDENS=['Aleatória','Sequência','Centro → fora','Diagonal'];
-  var layAtual=1,ordAtual=0;
-  var caixa=demo.querySelector('.blocos'),info=demo.querySelector('#demoInfo'),videoB=demo.querySelector('#videoB'),videoA=demo.querySelector('#videoA'),celulas=[];
-  function mini(l){var h='<span class="mini" style="grid-template-columns:repeat('+l.cols+',1fr);grid-template-rows:repeat('+l.rows+',1fr)">';
-    var n=l.nome==='Misto'?7:l.cols*l.rows;for(var i=0;i<n;i++)h+='<i></i>';return h+'</span>';}
-  var pillsL=demo.querySelector('#pillsLayout'),pillsO=demo.querySelector('#pillsOrdem');
-  LAYOUTS.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.className='pill'+(i===layAtual?' ativo':'');
-    b.innerHTML=mini(l)+l.nome+' <small>'+l.cels.length+' blocos</small>';
-    b.addEventListener('click',function(){layAtual=i;monta();});pillsL.appendChild(b);});
-  ORDENS.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.className='pill'+(i===ordAtual?' ativo':'');b.textContent=o;
-    b.addEventListener('click',function(){ordAtual=i;monta();});pillsO.appendChild(b);});
-  function ordemIdx(cels){
-    var idx=cels.map(function(_,i){return i;});
-    if(ordAtual===0){for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}}
-    else if(ordAtual===2){idx.sort(function(a,b){var ca=cels[a],cb=cels[b];
-      return Math.hypot(ca.x+ca.w/2-.5,ca.y+ca.h/2-.5)-Math.hypot(cb.x+cb.w/2-.5,cb.y+cb.h/2-.5);});}
-    else if(ordAtual===3){idx.sort(function(a,b){var ca=cels[a],cb=cels[b];return (ca.x+ca.y)-(cb.x+cb.y);});}
-    return idx;
-  }
-  function monta(){
-    var l=LAYOUTS[layAtual];
-    pillsL.querySelectorAll('.pill').forEach(function(b,i){b.classList.toggle('ativo',i===layAtual);});
-    pillsO.querySelectorAll('.pill').forEach(function(b,i){b.classList.toggle('ativo',i===ordAtual);});
-    info.textContent=l.nome+' · '+l.cels.length+' blocos · '+ORDENS[ordAtual];
-    caixa.innerHTML='';celulas=[];
-    var passo=Math.min(.16,1.5/l.cels.length),ord=ordemIdx(l.cels),delay={};
-    ord.forEach(function(pos,i){delay[pos]=i*passo;});
-    l.cels.forEach(function(c,i){var el=document.createElement('i');
-      el.style.left=(c.x*100)+'%';el.style.top=(c.y*100)+'%';
-      el.style.width=(c.w*100)+'%';el.style.height=(c.h*100)+'%';
-      el.style.backgroundSize=(100/c.w)+'% '+(100/c.h)+'%';
-      el.style.backgroundPosition=(c.w>=1?0:c.x/(1-c.w)*100)+'% '+(c.h>=1?0:c.y/(1-c.h)*100)+'%';
-      el.style.animation='entraLoop 5.2s cubic-bezier(.34,1.56,.64,1) infinite';
-      el.style.animationDelay=delay[i]+'s';
-      var cv=document.createElement('canvas');el.appendChild(cv);
-      celulas.push({c:c,cv:cv,ctx:cv.getContext('2d')});
-      caixa.appendChild(el);});
-  }
-  monta();
-  demo.querySelector('#demoReplay').addEventListener('click',monta);
-  setInterval(function(){var r=demo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&ordAtual===0)monta();},5200);
-  function desenha(){
-    var r=demo.getBoundingClientRect(),visivel=r.top<innerHeight&&r.bottom>0;
-    if(visivel){
-      if(videoA&&videoA.paused)videoA.play().catch(function(){});
-      if(videoB&&videoB.paused)videoB.play().catch(function(){});
-      if(videoB&&videoB.readyState>=2){
-        var vw=videoB.videoWidth||960,vh=videoB.videoHeight||540;
-        celulas.forEach(function(o){
-          var w=Math.max(2,Math.round(o.cv.clientWidth)),h=Math.max(2,Math.round(o.cv.clientHeight));
-          if(o.cv.width!==w||o.cv.height!==h){o.cv.width=w;o.cv.height=h;}
-          o.ctx.drawImage(videoB,o.c.x*vw,o.c.y*vh,o.c.w*vw,o.c.h*vh,0,0,w,h);
-        });
-      }
-    }else{
-      if(videoA&&!videoA.paused)videoA.pause();
-      if(videoB&&!videoB.paused)videoB.pause();
-    }
-    requestAnimationFrame(desenha);
-  }
-  requestAnimationFrame(desenha);
-}
 // tilt na imagem do painel
 var img=document.querySelector('.split img');
 if(img&&matchMedia('(hover:hover)').matches){
