@@ -143,7 +143,37 @@ h1 span{background:linear-gradient(90deg,#FF2A00,#ff7a3d,#FF2A00);background-siz
 .progresso{position:fixed;top:0;left:0;height:3px;background:#FF2A00;z-index:60;width:0}
 details p{animation:sobe .45s both}
 @media(max-width:820px){.sticky-cta{display:block}body{padding-bottom:86px}.orb{opacity:.35}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== animação reforçada v2 (visível sem depender de JS) ===== */
+.logo{animation:flutuaLogo 3.6s ease-in-out infinite}
+@keyframes flutuaLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.orb{opacity:.8}
+.orb.a{animation-duration:7s}.orb.b{animation-duration:9s}
+.marquee div{animation-duration:16s;color:#666}
+.demo .blocos i{animation:entraLoop 5.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.demo .blocos i:nth-child(1){animation-delay:.70s}.demo .blocos i:nth-child(2){animation-delay:.14s}
+.demo .blocos i:nth-child(3){animation-delay:1.12s}.demo .blocos i:nth-child(4){animation-delay:.42s}
+.demo .blocos i:nth-child(5){animation-delay:0s}.demo .blocos i:nth-child(6){animation-delay:.98s}
+.demo .blocos i:nth-child(7){animation-delay:.56s}.demo .blocos i:nth-child(8){animation-delay:.28s}
+.demo .blocos i:nth-child(9){animation-delay:.84s}
+@keyframes entraLoop{0%{opacity:0;transform:scale(.5) rotate(-4deg)}12%,82%{opacity:1;transform:scale(1) rotate(0)}94%,100%{opacity:0;transform:scale(.92)}}
+.demo{animation:demoPulso 3.2s ease-in-out infinite}
+@keyframes demoPulso{0%,100%{box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 0 rgba(255,42,0,.0)}50%{box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 44px 4px rgba(255,42,0,.35)}}
+.btn{animation:btnPulso 2.4s ease-in-out infinite}
+@keyframes btnPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.cursor{width:34px;height:34px}
+.mock .botao.destaque,.mock .botao.destaque2,.menu .abrir{will-change:background,box-shadow}
+
+/* demo Grid Cut de verdade: cena B fatiada em 9 blocos, loop */
+.demo .cenaA{background:linear-gradient(135deg,#2a2a2a,#141414);color:#777}
+.demo .blocos i{background-image:linear-gradient(rgba(255,42,0,.18),rgba(255,42,0,.18)),url(painel-v1.2.4.png);background-size:300% 300%;background-repeat:no-repeat;border:1px solid rgba(0,0,0,.65)}
+.demo .blocos i:nth-child(1){background-position:0% 0%}.demo .blocos i:nth-child(2){background-position:50% 0%}
+.demo .blocos i:nth-child(3){background-position:100% 0%}.demo .blocos i:nth-child(4){background-position:0% 50%}
+.demo .blocos i:nth-child(5){background-position:50% 50%}.demo .blocos i:nth-child(6){background-position:100% 50%}
+.demo .blocos i:nth-child(7){background-position:0% 100%}.demo .blocos i:nth-child(8){background-position:50% 100%}
+.demo .blocos i:nth-child(9){background-position:100% 100%}
+.demo .tela::after{content:"CENA B";position:absolute;right:12px;top:10px;z-index:2;background:#FF2A00;color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px;animation:cenaB 5.2s ease-in-out infinite}
+@keyframes cenaB{0%,18%{opacity:0;transform:translateY(-8px)}32%,82%{opacity:1;transform:none}94%,100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -186,7 +216,7 @@ details p{animation:sobe .45s both}
     </article>
   </section>
 
-  <div class="demo"><div class="tela"><div class="cenaA">CENA A</div><div class="blocos"><i></i><i></i><i></i><i></i><i>GRID<br>CUT</i><i></i><i></i><i></i><i></i></div></div><div class="legenda"><span><b>Grid Cut</b> · é assim que ele entra no corte</span><button type="button">▶ Replay</button></div></div><section class="passos" style="margin-top:38px">
+  <div class="demo"><div class="tela"><div class="cenaA">CENA A</div><div class="blocos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="legenda"><span><b>Grid Cut</b> · é assim que ele entra no corte</span><button type="button">▶ Replay</button></div></div><section class="passos" style="margin-top:38px">
     <article class="passo"><div class="num">1</div><h3>Baixe</h3><p>Escolha seu sistema acima. No <b>Windows</b>, abra o instalador que baixou. No <b>Mac</b>, descompacte o arquivo e arraste o <b>OLOPES Grid</b> para a pasta <b>Aplicativos</b>.</p></article>
     <article class="passo"><div class="num">2</div><h3>Instale</h3><p>Abra o programa e instale a extensão do <b>Premiere Pro</b> e/ou do <b>DaVinci Resolve</b> com um clique. Depois feche e abra o editor.</p></article>
     <article class="passo"><div class="num">3</div><h3>Entre com o e-mail da compra</h3><p>Use o <b>mesmo e-mail da compra na Kiwify</b>. O código de acesso chega no seu e-mail — é só colar no programa.</p></article>
@@ -287,8 +317,11 @@ alvos.forEach(function(el,i){
     el.style.transitionDelay=(idx%3*0.12)+'s';
   }
 });
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target);}})},{threshold:0,rootMargin:'0px 0px 60px 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// reveal-fallback: nada fica invisível se o observer falhar
+setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight+80)el.classList.add('visivel');});},900);
+addEventListener('scroll',function(){document.querySelectorAll('.reveal:not(.visivel)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight-30)el.classList.add('visivel');});},{passive:true});
 // barra de progresso + sticky cta
 var prog=document.querySelector('.progresso'),sticky=document.querySelector('.sticky-cta');
 addEventListener('scroll',function(){
