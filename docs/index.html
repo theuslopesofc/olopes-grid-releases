@@ -169,6 +169,14 @@ details p{animation:sobe .45s both}
 .demo .mini{display:inline-grid;gap:1.5px;width:20px;height:14px}
 .demo .mini i{background:currentColor;border-radius:1px;opacity:.85}
 
+/* demo v4: vídeo relógio cena A -> vídeo paisagem dourada cena B em blocos */
+.demo .cenaA{padding:0;background:#000}
+.demo .cenaA video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.demo .seloA{position:absolute;left:12px;top:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+.demo .blocos i{background-image:url(cena-b-poster.jpg);transform:none}
+.demo .blocos i canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.demo .videoB{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@keyframes entraLoop{0%{opacity:0}8%,84%{opacity:1}96%,100%{opacity:0}}
 button,input,select,textarea{font-family:inherit}
 </style>
 </head>
@@ -185,7 +193,7 @@ button,input,select,textarea{font-family:inherit}
   <p class="sub">A cena nova revelada bloco a bloco, direto no corte — sem montar máscara por máscara, sem sair do Premiere ou do DaVinci.</p>
   <a class="btn" href="https://pay.kiwify.com.br/AlaPoUc" target="_blank" rel="noopener">Quero o OLOPES Grid</a>
   <p class="micro">Pagamento único · 7 dias de garantia · Acesso imediato</p>
-  <div class="demo" id="demoGrid"><div class="tela"><div class="cenaA">CENA A</div><div class="blocos" aria-hidden="true"></div></div><div class="modelos"><p class="rotulo">Troque o modelo da grade</p><div class="pills" id="pillsLayout" role="group" aria-label="Modelo da grade"></div><p class="rotulo">Ordem dos blocos</p><div class="pills" id="pillsOrdem" role="group" aria-label="Ordem dos blocos"></div></div><div class="legenda"><span><b>Grid Cut</b> · <span id="demoInfo">3×3 · 9 blocos · Aleatória</span></span><button type="button" id="demoReplay">▶ Replay</button></div></div>
+  <div class="demo" id="demoGrid"><div class="tela"><div class="cenaA"><video id="videoA" src="cena-a-relogio.mp4" poster="cena-a-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div><span class="seloA">CENA A</span><video class="videoB" id="videoB" src="cena-b-paisagem.mp4" poster="cena-b-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="blocos" aria-hidden="true"></div></div><div class="modelos"><p class="rotulo">Troque o modelo da grade</p><div class="pills" id="pillsLayout" role="group" aria-label="Modelo da grade"></div><p class="rotulo">Ordem dos blocos</p><div class="pills" id="pillsOrdem" role="group" aria-label="Ordem dos blocos"></div></div><div class="legenda"><span><b>Grid Cut</b> · <span id="demoInfo">3×3 · 9 blocos · Aleatória</span></span><button type="button" id="demoReplay">▶ Replay</button></div></div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div>Grid Cut <b>✦</b> Premiere Pro <b>✦</b> DaVinci Resolve <b>✦</b> 10 layouts <b>✦</b> Pagamento único <b>✦</b> Windows + Mac <b>✦</b> Grid Cut <b>✦</b> Premiere Pro <b>✦</b> DaVinci Resolve <b>✦</b> 10 layouts <b>✦</b> Pagamento único <b>✦</b> Windows + Mac <b>✦</b> </div></div><div class="numeros">
@@ -318,7 +326,7 @@ if(demo){
   ];
   var ORDENS=['Aleatória','Sequência','Centro → fora','Diagonal'];
   var layAtual=1,ordAtual=0;
-  var caixa=demo.querySelector('.blocos'),info=demo.querySelector('#demoInfo');
+  var caixa=demo.querySelector('.blocos'),info=demo.querySelector('#demoInfo'),videoB=demo.querySelector('#videoB'),videoA=demo.querySelector('#videoA'),celulas=[];
   function mini(l){var h='<span class="mini" style="grid-template-columns:repeat('+l.cols+',1fr);grid-template-rows:repeat('+l.rows+',1fr)">';
     var n=l.nome==='Misto'?7:l.cols*l.rows;for(var i=0;i<n;i++)h+='<i></i>';return h+'</span>';}
   var pillsL=demo.querySelector('#pillsLayout'),pillsO=demo.querySelector('#pillsOrdem');
@@ -340,7 +348,7 @@ if(demo){
     pillsL.querySelectorAll('.pill').forEach(function(b,i){b.classList.toggle('ativo',i===layAtual);});
     pillsO.querySelectorAll('.pill').forEach(function(b,i){b.classList.toggle('ativo',i===ordAtual);});
     info.textContent=l.nome+' · '+l.cels.length+' blocos · '+ORDENS[ordAtual];
-    caixa.innerHTML='';
+    caixa.innerHTML='';celulas=[];
     var passo=Math.min(.16,1.5/l.cels.length),ord=ordemIdx(l.cels),delay={};
     ord.forEach(function(pos,i){delay[pos]=i*passo;});
     l.cels.forEach(function(c,i){var el=document.createElement('i');
@@ -350,11 +358,33 @@ if(demo){
       el.style.backgroundPosition=(c.w>=1?0:c.x/(1-c.w)*100)+'% '+(c.h>=1?0:c.y/(1-c.h)*100)+'%';
       el.style.animation='entraLoop 5.2s cubic-bezier(.34,1.56,.64,1) infinite';
       el.style.animationDelay=delay[i]+'s';
+      var cv=document.createElement('canvas');el.appendChild(cv);
+      celulas.push({c:c,cv:cv,ctx:cv.getContext('2d')});
       caixa.appendChild(el);});
   }
   monta();
   demo.querySelector('#demoReplay').addEventListener('click',monta);
   setInterval(function(){var r=demo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&ordAtual===0)monta();},5200);
+  function desenha(){
+    var r=demo.getBoundingClientRect(),visivel=r.top<innerHeight&&r.bottom>0;
+    if(visivel){
+      if(videoA&&videoA.paused)videoA.play().catch(function(){});
+      if(videoB&&videoB.paused)videoB.play().catch(function(){});
+      if(videoB&&videoB.readyState>=2){
+        var vw=videoB.videoWidth||960,vh=videoB.videoHeight||540;
+        celulas.forEach(function(o){
+          var w=Math.max(2,Math.round(o.cv.clientWidth)),h=Math.max(2,Math.round(o.cv.clientHeight));
+          if(o.cv.width!==w||o.cv.height!==h){o.cv.width=w;o.cv.height=h;}
+          o.ctx.drawImage(videoB,o.c.x*vw,o.c.y*vh,o.c.w*vw,o.c.h*vh,0,0,w,h);
+        });
+      }
+    }else{
+      if(videoA&&!videoA.paused)videoA.pause();
+      if(videoB&&!videoB.paused)videoB.pause();
+    }
+    requestAnimationFrame(desenha);
+  }
+  requestAnimationFrame(desenha);
 }
 // tilt na imagem do painel
 var img=document.querySelector('.split img');
