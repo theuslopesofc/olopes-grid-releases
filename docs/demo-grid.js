@@ -1,7 +1,7 @@
 /* OLOPES Grid — demo Grid Cut COMPARTILHADA (fonte única: vendas + download).
-   Mexeu aqui, atualiza os dois. Versão única v1.0.15. */
+   Mexeu aqui, atualiza os dois. Versão única v1.0.16. */
 (function(){
-var V='1.0.15';
+var V='1.0.16';
 var src=(document.currentScript&&document.currentScript.src)||'';
 var BASE=src?src.replace(/demo-grid\.js.*$/,''):'';
 var alvo=document.querySelector('[data-demo-grid]');
