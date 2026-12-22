@@ -1,5 +1,5 @@
 /* OLOPES Grid — demo Grid Cut COMPARTILHADA (fonte única: vendas + download).
-   Mexeu aqui, atualiza os dois. Versão única v1.0.22.
+   Mexeu aqui, atualiza os dois. Versão única v1.0.23.
 
    Correção 2026-12-21 (fundo preto): a string do innerHTML tinha
    '"+BASE+"' DENTRO das aspas simples, virando texto literal no HTML —
@@ -9,7 +9,7 @@
    fallback garantido: poster da cena A sempre visível atrás do vídeo e
    poster da cena B em cada bloco até o frame do vídeo ser válido. */
 (function () {
-  var V = '1.0.22';
+  var V = '1.0.23';
   var script = document.currentScript ||
     document.querySelector('script[src*="demo-grid.js"]');
   var src = (script && script.src) || '';
